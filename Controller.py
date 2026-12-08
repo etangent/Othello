@@ -1,3 +1,5 @@
+import asyncio
+
 import pygame, sys, time
 from View import *
 from Agents import *
@@ -13,7 +15,7 @@ class Controller:
         self.last_status = "Your Turn (W) - Press R to Reset"
 
 
-    def run(self):
+    async def run(self):
         human_moved = False
         last_move = None
         player_w_wins = 0
@@ -60,6 +62,7 @@ class Controller:
             View.draw_board(self.screen, self.model, last_move=last_move)
             pygame.display.flip()
             self.clock.tick(60)
+            await asyncio.sleep(0)
 
             active_agent = self.players[self.model.current_player]
             if active_agent != None and not self.model.is_terminal():
@@ -95,3 +98,4 @@ class Controller:
             View.draw_board(self.screen, self.model, last_move=last_move)
             pygame.display.flip()
             self.clock.tick(60)
+            await asyncio.sleep(0)
