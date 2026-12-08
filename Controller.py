@@ -7,15 +7,14 @@ from Model import Model
 
 class Controller:
     def __init__(self, player_w=None, player_b=None):
+        self.players = {'W': player_w, 'B': player_b}
+        self.last_status = "Your Turn (W) - Press R to Reset"
+
+    async def run(self):
         pygame.init()
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
         self.clock = pygame.time.Clock()
         self.model = Model()
-        self.players = {'W': player_w, 'B': player_b}
-        self.last_status = "Your Turn (W) - Press R to Reset"
-
-
-    async def run(self):
         human_moved = False
         last_move = None
         player_w_wins = 0
